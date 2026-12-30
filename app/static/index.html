@@ -25,16 +25,139 @@
       </p>
     </section>
 
-    <section class="card" aria-labelledby="status-heading">
-      <h2 id="status-heading">सेवा तैयार हो रही है</h2>
-      <p>
-        भूमि साथी उत्तर प्रदेश के भूमि स्वामियों के लिए खतौनी के मुख्य विवरण आसान हिंदी में पढ़कर
-        समझाने और <em>जाँचने लायक</em> बिंदुओं की सूची बनाने के लिए बनाया जा रहा है।
+    <section class="card" aria-labelledby="sample-heading">
+      <h2 id="sample-heading">1. काल्पनिक नमूना लोड करें या विवरण भरें</h2>
+      <p class="section-help">
+        सीधे जाँचकर देखने के लिए नीचे से एक काल्पनिक उदाहरण चुनें। आपकी कोई भी जानकारी सेव नहीं की जाती।
       </p>
-      <p class="muted-note">
-        आपकी किसी भी जानकारी को सेव नहीं किया जाएगा, न ही कोई डेटाबेस या बाहरी क्लाउड सेवा उपयोग
-        की जा रही है।
+      <div class="sample-bar">
+        <div class="sample-select-wrap">
+          <label for="sample-select">काल्पनिक उदाहरण चुनें</label>
+          <select id="sample-select">
+            <option value="">उदाहरण लोड हो रहे हैं...</option>
+          </select>
+        </div>
+        <button type="button" id="load-sample-btn" class="btn btn-secondary">नमूना लोड करें</button>
+      </div>
+      <p id="sample-description" class="muted-note" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="form-heading">
+      <h2 id="form-heading">2. खतौनी का विवरण जाँचें और सुधारें</h2>
+      <p class="section-help">
+        कागज या पोर्टल से देखकर नीचे के खाने भरें। नमूना लोड करने के बाद भी आप हर खाने को अपनी जरूरत के अनुसार बदल सकते हैं।
       </p>
+
+      <form id="khatauni-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="khata-number">खाता संख्या *</label>
+            <input type="text" id="khata-number" name="khata_number" required placeholder="जैसे: 00124">
+          </div>
+
+          <div class="field">
+            <label for="gata-number">गाटा / खसरा संख्या *</label>
+            <input type="text" id="gata-number" name="gata_number" required placeholder="जैसे: 418">
+          </div>
+
+          <div class="field">
+            <label for="area">क्षेत्रफल *</label>
+            <input type="text" id="area" name="area" required placeholder="जैसे: 1.2500">
+          </div>
+
+          <div class="field">
+            <label for="area-unit">क्षेत्रफल की इकाई *</label>
+            <select id="area-unit" name="area_unit">
+              <option value="हेक्टेयर">हेक्टेयर</option>
+              <option value="एकड़">एकड़</option>
+              <option value="बीघा">बीघा</option>
+              <option value="वर्ग मीटर">वर्ग मीटर</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid form-grid-3">
+          <div class="field">
+            <label for="village">ग्राम (वैकल्पिक)</label>
+            <input type="text" id="village" name="village" placeholder="गाँव का नाम">
+          </div>
+
+          <div class="field">
+            <label for="tehsil">तहसील (वैकल्पिक)</label>
+            <input type="text" id="tehsil" name="tehsil" placeholder="तहसील का नाम">
+          </div>
+
+          <div class="field">
+            <label for="district">जिला (वैकल्पिक)</label>
+            <input type="text" id="district" name="district" placeholder="जिले का नाम">
+          </div>
+        </div>
+
+        <div class="field field-spaced">
+          <label for="id-name">आपकी आईडी के अनुसार आपका नाम (नाम मिलान के लिए, वैकल्पिक)</label>
+          <input type="text" id="id-name" name="id_name" placeholder="जैसे: आधार या पहचान पत्र पर लिखा पूरा नाम">
+          <span class="field-hint">यह नाम खतौनी के सभी हिस्सेदारों से मिलाकर वर्तनी का अंतर देखने में काम आता है।</span>
+        </div>
+
+        <fieldset class="owners-fieldset">
+          <legend>हिस्सेदारों की सूची</legend>
+          <p class="field-hint">
+            हर हिस्सेदार का नाम और उसका हिस्सा लिखें (जैसे <code>1/2</code>, <code>1/3</code>, <code>0.25</code> या हिंदी अंक <code>१/२</code>)।
+          </p>
+          <div id="owners-list" class="owners-list"></div>
+          <button type="button" id="add-owner-btn" class="btn btn-outline">+ एक और हिस्सेदार जोड़ें</button>
+        </fieldset>
+
+        <div class="field field-spaced">
+          <label for="remarks">टिप्पणी / अभ्युक्ति (वैकल्पिक)</label>
+          <textarea id="remarks" name="remarks" rows="3" placeholder="खतौनी के टिप्पणी कॉलम में लिखा विवरण यहाँ लिखें"></textarea>
+        </div>
+
+        <p id="form-error" class="error-box" role="alert" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" id="analyze-btn" class="btn btn-primary">सरल हिंदी में समझें और जाँचें</button>
+          <button type="button" id="reset-btn" class="btn btn-outline">साफ करें</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="results-section" class="results-section" aria-labelledby="results-heading" hidden>
+      <div class="card results-header-card">
+        <div class="results-top-row">
+          <h2 id="results-heading">3. सरल हिंदी विवरण और जाँच के परिणाम</h2>
+          <span id="overall-badge" class="status-badge"></span>
+        </div>
+
+        <div class="voice-controls" aria-label="हिंदी आवाज़ में सुनें">
+          <button type="button" id="voice-play-btn" class="btn btn-secondary">सुनें (हिंदी आवाज़)</button>
+          <button type="button" id="voice-stop-btn" class="btn btn-outline" disabled>रोकें</button>
+        </div>
+        <p id="voice-status" class="muted-note voice-status" aria-live="polite"></p>
+      </div>
+
+      <article class="card" aria-labelledby="explanation-heading">
+        <h3 id="explanation-heading">आसान हिंदी में अर्थ</h3>
+        <div id="explanation-text" class="explanation-text"></div>
+      </article>
+
+      <article class="card" aria-labelledby="checklist-heading">
+        <h3 id="checklist-heading">लेखपाल या तहसील में जाँचने लायक बिंदु</h3>
+        <div id="checklist-container" class="checklist-container"></div>
+      </article>
+
+      <article class="card" aria-labelledby="rules-heading">
+        <h3 id="rules-heading">सभी चार नियमों की स्थिति</h3>
+        <div id="checks-summary" class="checks-summary"></div>
+      </article>
+
+      <section class="notice-box" aria-label="अंतिम सूचना">
+        <p id="result-disclaimer"></p>
+        <p class="portal-link-line">
+          आधिकारिक खतौनी पोर्टल:
+          <a id="result-portal-link" href="https://upbhulekh.gov.in" target="_blank" rel="noopener noreferrer">https://upbhulekh.gov.in</a>
+        </p>
+      </section>
     </section>
 
     <section class="card about-card" aria-labelledby="about-heading">
@@ -42,8 +165,8 @@
       <p>
         Built for Hack Uttar Pradesh 2026 (AI for Bharat &amp; Vernacular Tech track).
         Bhumi Saathi uses deterministic, rule-based Python checks with exact integer fraction
-        arithmetic, Unicode-normalized name matching, and in-memory-only processing. No LLM,
-        no API keys, no database, and no external cloud calls.
+        arithmetic, Unicode-normalized fuzzy name matching (threshold 0.72 with difflib),
+        and in-memory-only processing. No LLM, no API keys, no database, and no external cloud calls.
       </p>
     </section>
   </main>
@@ -56,5 +179,7 @@
       </p>
     </div>
   </footer>
+
+  <script src="/static/app.js"></script>
 </body>
 </html>
